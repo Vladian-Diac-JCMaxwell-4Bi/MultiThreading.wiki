@@ -179,3 +179,7 @@ Main Thread completata! tempo di esecuzione: 2ms
 
 Punteggio:  -- >> 3
 </code>
+
+# Fonti: 
+
+Vari post pubblicati in forum di programmazione da utenti
