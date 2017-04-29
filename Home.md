@@ -75,5 +75,40 @@ try
 Può essere utile per qualcuno interrompere per un certo periodo di tempo il proprio Thread. Per fare ciò bisognerà importare la classe <code> import java.util.concurrent.TimeUnit; </code> che ci servirà dopo. E bisognerà usare nel Main la seguente forma: 
 
 <code>
-       TimeUnit.MILLISECONDS.sleep(1000) //ferma il thread corrente per 1000 millisecondi in questo caso 1 secondo
+       TimeUnit.MILLISECONDS.sleep(1000) //ferma il thread corrente per 1000 millisecondi 
+</code>
+
+Anche per questo le eccezioni, possono ritornare utili per evitare il crash del programma e del Thread: 
+
 <code>
+try {  
+
+ TimeUnit.MILLISECONDS.sleep(1000); 
+
+        } catch (InterruptedException e) {   
+      
+           System.out.println(e);
+
+        }
+</code>
+
+
+# Generazione Numeri Random
+Ora che abbiamo capito il meccanismo del Thread, è stato utile imparare anche l'utilizzo dei metodi che ci permettano di generare numeri random. Ricordarsi di importare <code> import java.util.Random; </code>
+
+### I vari casi:
+
+<code> int Random = 100 + (Math.random() * 300; //sorteggia un numero casuale da 100 a 300 </code>
+
+Qua abbiamo specificato il numero di partenza e quello finale, il nostro programma può sorteggiare un qualsiasi numero compreso tra quei due numeri. Si può anche non specificare il numero di partenza e farlo partire da zero. Basta togliere dall'esempio di prima la parte <code> 100 + </code> in tale modo lui partirà da zero.
+
+# Variabile statica 
+Come ultimo concetto appreso abbiamo trovato le **variabili statiche**.
+
+Dichiara una variabli o un metodo "di classe". Il modificatore static, può essere utile nei casi in cui bisogna avere una variabile di una classe condivisa e visibile (utilizzabile) da tutte le proprie istanze. Quando si utilizza una variabile all'interno di una classe ogni istanza della classe (oggetto) riceve una copia della variabile, con static, invece, esiste una sola copia "globale" a tutte le istanze di una determinata classe. I metodi di classe sono analoghi alle variabili di classe ed è possibile accedervi usando direttamente la sintassi: NomeClasse.NomeMetodoStatico senza creare un'istanza della classe. In pratica, le variabile (o i metodi) definiti static sono un l'equivalente delle variabili globali (o delle funzioni) esistenti negli altri linguaggi di programmazione. I metodi static sono final per default.
+
+static viene utilizzato, anche, per caricare una libreria dinamica (DLL) la prima volta che viene istanziata una classe.
+
+Quasta parola chiave è anche utilizzata in fase di inclusione per importare elementi statici da un altro oggetto, tale operazione permette di accedere a membri e metodi statici senza dichiararne lo scopo.
+
+
