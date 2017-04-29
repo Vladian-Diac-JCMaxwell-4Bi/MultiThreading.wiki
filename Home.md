@@ -60,4 +60,20 @@ Possiamo anche aspettare che un Thread finisca il suo lavoro prima di interrompe
 
 ![](http://i67.tinypic.com/9a7ot3.png)
 
+Bisogna ricordarsi di usare le eccezioni per usare <code> join() </code> come nel caso di sopra
 
+<code> 
+try
+ {
+  t.join();
+ }
+ catch (InterruptedException exc)
+ {
+</code>
+
+### Interrompere un Thread temporaneamente 
+Può essere utile per qualcuno interrompere per un certo periodo di tempo il proprio Thread. Per fare ciò bisognerà importare la classe <code> import java.util.concurrent.TimeUnit; </code> che ci servirà dopo. E bisognerà usare nel Main la seguente forma: 
+
+<code>
+       TimeUnit.MILLISECONDS.sleep(1000) //ferma il thread corrente per 1000 millisecondi in questo caso 1 secondo
+<code>
