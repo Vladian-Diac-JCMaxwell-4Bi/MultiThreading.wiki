@@ -71,7 +71,7 @@ try
  {
 </code>
 
-### Interrompere un Thread temporaneamente 
+### Interrompere i Thread temporaneamente 
 Può essere utile per qualcuno interrompere per un certo periodo di tempo il proprio Thread. Per fare ciò bisognerà importare la classe <code> import java.util.concurrent.TimeUnit; </code> che ci servirà dopo. E bisognerà usare nel Main la seguente forma: 
 
 <code>
@@ -111,4 +111,71 @@ static viene utilizzato, anche, per caricare una libreria dinamica (DLL) la prim
 
 Quasta parola chiave è anche utilizzata in fase di inclusione per importare elementi statici da un altro oggetto, tale operazione permette di accedere a membri e metodi statici senza dichiararne lo scopo.
 
+# Output PROGRAMMA
+<code>
+Main Thread iniziata...
 
+Main Thread completata! tempo di esecuzione: 2ms
+
+<TOE> TOE: 10
+
+<TAC> TAC: 10
+
+<TIC> TIC: 10
+
+<TOE> TOE: 9
+
+<TAC> TAC: 9
+
+<TIC> TIC: 9
+
+<TOE> TOE: 8
+
+<TAC> TAC: 8
+
+<TIC> TIC: 8
+
+<TOE> TOE: 7
+
+<TIC> TIC: 7
+
+<TAC> TAC: 7
+
+<TAC> TAC: 6
+
+<TIC> TIC: 6
+
+<TOE> TOE: 6
+
+<TAC> TAC: 5
+
+<TIC> TIC: 5
+
+<TOE> TOE: 5
+
+<TAC> TAC: 4
+
+<TIC> TIC: 4
+
+<TOE> TOE: 4
+
+<TIC> TIC: 3
+
+<TAC> TAC: 3
+
+<TOE> TOE: 3
+
+<TIC> TIC: 2
+
+<TAC> TAC: 2
+
+<TOE> TOE: 2
+
+<TIC> TIC: 1
+
+<TAC> TAC: 1
+
+<TOE> TOE: 1
+
+Punteggio:  -- >> 3
+</code>
