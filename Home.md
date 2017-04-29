@@ -1,5 +1,5 @@
 # MultiThreading TicTacToe
-I concetti imparati in questa esercitazione sono l'utilizzo dei** MultiThread**.
+I concetti imparati in questa esercitazione sono l'utilizzo dei **MultiThread**.
 
 Con utilizzo di **MultiThread** intendiamo l'esecuzione di più parti in maniera **indipendente** del codice, che lavorano ciascuno per conto loro, senza essere limitati dal resto del codice.
 
@@ -32,3 +32,32 @@ Per poter prevenire errori complessi all'interno dei nostri Thread, possiamo usa
 <code>tic.start();  </code>
 
 In questo modo avviamo il nostro Thread, invece per fermarlo è più o meno simile, ma questo lo vediamo dopo.
+
+# Fermare un Thread
+Ora che abbiamo visto come creare (dichiarare) un thread, possiamo vedere come interromperlo, premetto che ci sono vari metodi per farlo.
+
+### Interrompere un Thread usando interrupt()
+Per usare il metodo <code>interrupt()</code> bisogna entrare nel main e usare la seguente sintassi:
+
+`
+
+        System.out.println("Main Thread iniziata...");
+        
+        // Posso creare un THREAD e avviarlo immediatamente
+        Thread tic = new Thread (new TicTac(parametro));
+        tic.start();
+        tac.interrupt(); 
+        System.out.println("Main Thread completata!");
+
+
+`
+
+In questo caso dichiariamo un nuovo Thread di nome tic, lo avviamo, e lo interrompiamo subito. Ovviamente bisognerà specificare in quale condizione chiudere il Thread. 
+
+### Aspettare che un Thread finisca il suo lavoro
+
+Possiamo anche aspettare che un Thread finisca il suo lavoro prima di interromperlo, per farlo bisogna usare <code> join() </code> ovviamente messo all'interno del main, come nel seguente caso:
+
+![](http://i67.tinypic.com/9a7ot3.png)
+
+
