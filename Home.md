@@ -25,7 +25,7 @@ Per poter prevenire errori complessi all'interno dei nostri Thread, possiamo usa
 
 * **TicTacToe** invece sarà è la nostra classe personale, che va cambiata in base al nome che gli diamo
 
-* E **"TIC"** invece è il parametro o variabile che gli attribuiamo che può essere una Stringa o un intero ecc..
+* E **"TIC"** invece è il parametro o variabile che gli attribuiamo..
 
 **Per quanto riguarda l'avvio di un Thread usiamo il nome del nostro thread più l'aggiunta della dicitura _.start()_ come riportato nel seguente esempio:**
 
