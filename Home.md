@@ -116,4 +116,4 @@ Quasta parola chiave è anche utilizzata in fase di inclusione per importare ele
 ![](http://i67.tinypic.com/2i9i9md.png)
 # Fonti: 
 
-Vari post pubblicati in forum di programmazione da utenti
+Vari post pubblicati in forum di programmazione.
