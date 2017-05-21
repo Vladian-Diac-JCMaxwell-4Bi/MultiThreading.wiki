@@ -131,6 +131,13 @@ Quando un thread richiama il metodo **synchronized** su un oggetto, tutti gli al
 
 La parola riservata **synchronized** consente una accurata gestione dei metodi che possono essere richiamati contemporaneamente da più thread, quando si presenti la necessità di garantire un accesso sincronizzato ad eventuali risorse gestite da tali metodi. Quando un thread sta utilizzando un oggetto per mezzo di un metodo synchronized, tale oggetto viene bloccato (locked) per evitare altri accessi concorrenti.
 
+**Esempio applicazione:** 
+
+`  public synchronized void PROCEDURA()
+      {
+         //resto del nostro codice
+      }`
+
 
 # Fonti: 
 
