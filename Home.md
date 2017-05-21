@@ -7,6 +7,9 @@ Con utilizzo di **MultiThread** intendiamo l'esecuzione di più parti in maniera
 Spesso si presenta il caso di voler eseguire più operazioni contemporaneamente , si ha cioè la necessità che una funzione del nostro programma venga svolta in parallelo alle altre . 
 
 **Non ci serve un task diverso**, che anzi sarebbe controproducente in quanto, avendo dati separati, non consente un'agevole comunicazione con le altre funzioni . In questo modo abbiamo più operazioni che si svolgono contemporaneamente  e possono anche scambiarsi dati.
+### Spiegato in modo più facile: 
+
+La parola riservata **synchronized**consente una accurata gestione dei metodi che possono essere richiamati contemporaneamente da più thread, quando si presenti la necessità di garantire un accesso sincronizzato ad eventuali risorse gestite da tali metodi. Quando un thread sta utilizzando un oggetto per mezzo di un metodo synchronized, tale oggetto viene bloccato (locked) per evitare altri accessi concorrenti.
 
 _**Quindi l'utilità è molto alta.**_
 
