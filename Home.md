@@ -126,6 +126,12 @@ La definizione di un metodo sincronizzato avviene utilizzando la parola chiave *
 Quando un thread richiama il metodo **synchronized** su un oggetto, tutti gli altri thread che richiamano quel metodo dopo sospendono la loro esecuzione fino a che non termina l’esecuzione del metodo (richiamato dal primo thread).
 
 **Ogni thread**  attenderà la terminazione della chiamata del metodo **synchronized** effettuata dal thread che lo precede nel tempo.
+
+### Spiegato in modo più facile
+
+La parola riservata **synchronized** consente una accurata gestione dei metodi che possono essere richiamati contemporaneamente da più thread, quando si presenti la necessità di garantire un accesso sincronizzato ad eventuali risorse gestite da tali metodi. Quando un thread sta utilizzando un oggetto per mezzo di un metodo synchronized, tale oggetto viene bloccato (locked) per evitare altri accessi concorrenti.
+
+
 # Fonti: 
 
 Vari post pubblicati in forum di programmazione.
