@@ -140,14 +140,14 @@ La parola riservata **synchronized** consente una accurata gestione dei metodi c
 
 # Differenze usando synchronized o non usandolo:
 
-## Con synchronized:
+## Con synchronized (output) :
 ![](http://i68.tinypic.com/1e8miv.png)
 
-## Senza synchronized:
+## Senza synchronized (output) :
 ![](http://i66.tinypic.com/k320j9.png)
 
 
-
+### Le differenze si possono percepire guardando attentamente le due immagini, siccome senza usare synchronized abbiamo un segno chiaro di conflitto tra i nostri Thread
 # Fonti: 
 
 Vari post pubblicati in forum di programmazione.
