@@ -114,6 +114,15 @@ Quasta parola chiave è anche utilizzata in fase di inclusione per importare ele
 # Output PROGRAMMA
 
 ![](http://i67.tinypic.com/2i9i9md.png)
+
+# Come usare correttamente i Thread
+
+I metodi **synchronized **sono utilizzati per fornire un meccanismo di sincronizzazione riguardante i metodi.
+La definizione di un metodo sincronizzato avviene utilizzando la parola chiave **synchronized **nella sua dichiarazione:
+
+Quando un thread richiama il metodo **synchronized** su un oggetto, tutti gli altri thread che richiamano quel metodo dopo sospendono la loro esecuzione fino a che non termina l’esecuzione del metodo (richiamato dal primo thread).
+
+**Ogni thread** attenderà la terminazione della chiamata del metodo **synchronized **effettuata dal thread che lo precede nel tempo.
 # Fonti: 
 
 Vari post pubblicati in forum di programmazione.
