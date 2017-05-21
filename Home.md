@@ -138,6 +138,15 @@ La parola riservata **synchronized** consente una accurata gestione dei metodi c
          //resto del nostro codice
       }`
 
+# Differenze usando synchronized o non usandolo:
+
+## Con synchronized:
+![](http://i68.tinypic.com/1e8miv.png)
+
+## Senza synchronized:
+![](http://i66.tinypic.com/k320j9.png)
+
+
 
 # Fonti: 
 
