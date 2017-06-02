@@ -26,7 +26,9 @@ Si immagini che la vita di un filosofo consista di periodi alterni di mangiare e
 
 Il **deadlock** può verificarsi se ciascuno dei filosofi tiene in mano una forchetta senza mai riuscire a prendere l'altra. 
 
-Il **filosofo F1** aspetta di prendere la forchetta che ha in mano il **filosofo F2**, che aspetta la forchetta che ha in mano il **filosofo F3**, e così via in un circolo vizioso. La **situazione di starvation** può verificarsi indipendentemente dal **deadlock** se uno dei filosofi non riesce mai a prendere entrambe le forchette.
+Il **filosofo F1** aspetta di prendere la forchetta che ha in mano il **filosofo F2**, che aspetta la forchetta che ha in mano il **filosofo F3**, e così via in un circolo vizioso. La **situazione di starvation** può verificarsi indipendentemente dal **deadlock** se uno dei filosofi non riesce mai a prendere entrambe le forchette.![](https://upload.wikimedia.org/wikipedia/it/8/8b/Filosofi_e_forchette.png)
+
+
 
 La presa di forchette è analoga al blocco di risorse limitate nella programmazione reale, situazione nota con il nome di "**concorrenza**". 
 
