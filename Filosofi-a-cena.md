@@ -1,0 +1,33 @@
+# Filosofi a cena
+l problema dei filosofi a cena, altrimenti noto come problema dei cinque filosofi, è un esempio che illustra un comune problema di controllo della concorrenza in informatica. Si tratta di un classico problema di sincronizzazione fra processi paralleli. 
+
+I concetti imparati con questo progetto sono: 
+
+* uso di `wait()`
+
+* uso di `notify()`
+
+* uso di `notifyAll()`
+
+* uso delle enumerazioni
+# Approfondiamo il problema dei filosofi a cena
+
+L'esempio fu descritto nel 1965 da **Edsger Dijkstra**, che se ne servì # per esporre un problema di sincronizzazione.
+
+ Cinque filosofi siedono ad una tavola rotonda con un piatto di spaghetti davanti, una forchetta a destra e una forchetta a sinistra (bastoncini cinesi secondo un'altra versione). Ci sono dunque cinque filosofi, cinque piatti di spaghetti e cinque forchette.
+ ![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/An_illustration_of_the_dining_philosophers_problem.png/220px-An_illustration_of_the_dining_philosophers_problem.png)
+
+
+Si immagini che la vita di un filosofo consista di periodi alterni di mangiare e pensare, e che ciascun filosofo abbia bisogno di due forchette per mangiare, ma che le **forchette vengano prese una per volta**.
+
+ Dopo essere riuscito a prendere **due forchette** il filosofo mangia per un po', poi lascia le forchette e ricomincia a pensare. **Il problema** consiste nello sviluppo di un algoritmo che impedisca lo stallo (**deadlock**) o la morte d'inedia (**starvation**). 
+
+Il **deadlock** può verificarsi se ciascuno dei filosofi tiene in mano una forchetta senza mai riuscire a prendere l'altra. 
+
+Il **filosofo F1** aspetta di prendere la forchetta che ha in mano il **filosofo F2**, che aspetta la forchetta che ha in mano il **filosofo F3**, e così via in un circolo vizioso. La **situazione di starvation** può verificarsi indipendentemente dal **deadlock** se uno dei filosofi non riesce mai a prendere entrambe le forchette.
+
+La presa di forchette è analoga al blocco di risorse limitate nella programmazione reale, situazione nota con il nome di "**concorrenza**". 
+
+Bloccare una risorsa è una tecnica comune per garantirne l'accesso da parte di un programma solo o di una sola porzione di programma alla volta. Se la risorsa richiesta da un programma **è già stata bloccata**, il programma **aspetta** fino a quando la **risorsa **si **sblocca**. Se il blocco **coinvolge**più di una risorsa, è possibile che in alcune circostanze si verifichi un **deadlock**.
+
+
