@@ -1,3 +1,9 @@
+# Per collegamento ai Thread:
+
+**Link:** [Thread](https://github.com/Vladian-Diac-JCMaxwell-4Bi/MultiThreading/wiki)
+***
+
+
 # Filosofi a cena
 l problema dei filosofi a cena, altrimenti noto come problema dei cinque filosofi, è un esempio che illustra un comune problema di controllo della concorrenza in informatica. Si tratta di un classico problema di sincronizzazione fra processi paralleli. 
 
