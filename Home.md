@@ -1,3 +1,9 @@
+# Per collegamento a Filosofi a Cena:
+
+**Link:**  [Filosofi a cena](https://github.com/Vladian-Diac-JCMaxwell-4Bi/MultiThreading/wiki/Filosofi-a-cena)
+
+***
+
 # MultiThreading TicTacToe
 I concetti imparati in questa esercitazione sono l'utilizzo dei **MultiThread**.
 
