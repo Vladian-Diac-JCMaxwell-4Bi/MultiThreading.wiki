@@ -15,6 +15,8 @@ I concetti imparati con questo progetto sono:
 L'esempio fu descritto nel 1965 da **Edsger Dijkstra**, che se ne servì # per esporre un problema di sincronizzazione.
 
  Cinque filosofi siedono ad una tavola rotonda con un piatto di spaghetti davanti, una forchetta a destra e una forchetta a sinistra (bastoncini cinesi secondo un'altra versione). Ci sono dunque cinque filosofi, cinque piatti di spaghetti e cinque forchette.
+
+
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/An_illustration_of_the_dining_philosophers_problem.png/220px-An_illustration_of_the_dining_philosophers_problem.png)
 
 
