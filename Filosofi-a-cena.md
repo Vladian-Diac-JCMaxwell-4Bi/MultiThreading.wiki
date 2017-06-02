@@ -34,6 +34,22 @@ Il **filosofo F1** aspetta di prendere la forchetta che ha in mano il **filosofo
 
 La presa di forchette è analoga al blocco di risorse limitate nella programmazione reale, situazione nota con il nome di "**concorrenza**". 
 
-Bloccare una risorsa è una tecnica comune per garantirne l'accesso da parte di un programma solo o di una sola porzione di programma alla volta. Se la risorsa richiesta da un programma **è già stata bloccata**, il programma **aspetta** fino a quando la **risorsa **si **sblocca**. Se il blocco **coinvolge**più di una risorsa, è possibile che in alcune circostanze si verifichi un **deadlock**.
+Bloccare una risorsa è una tecnica comune per garantirne l'accesso da parte di un programma solo o di una sola porzione di programma alla volta. Se la risorsa richiesta da un programma **è già stata bloccata**, il programma **aspetta** fino a quando la **risorsa** si **sblocca**. Se il blocco **coinvolge**più di una risorsa, è possibile che in alcune circostanze si verifichi un **deadlock**.
 
 
+
+
+***
+
+###  Ora visto che abbiamo parlato di **deadlock** e **starvation**, spieghiamo **cosa sono**:
+* ### DeadLock:
+
+In informatica il **deadlock** è una situazione in cui due o più processi o azioni si **bloccano** a **vicenda**, aspettando che uno esegua una certa azione che serve all'altro e viceversa. 
+
+Un esempio è rappresentato da due persone che vogliono disegnare. Per disegnare hanno a disposizione solo **una riga** e **una matita**. **Per disegnare hanno bisogno di entrambe**. Potendo prendere un **solo oggetto per volta**, se uno prende la matita e l'altro prende la riga, e se entrambi aspettano che l'altro gli dia l'oggetto che ha in mano, i due generano un **deadlock**.
+
+Per comprendere meglio il seguente ragionamento, basta osservare l'immagine sottostante:
+
+![](http://denninginstitute.com/itcore/processes/Traffic.gif)
+
+**Non** tutte le macchine possono passare **contemporaneamente** all'incrocio, proprio per questo dovrà passarne **una** alla volta e gli altri **dovranno aspettare** che la macchina che ha iniziato ad occupare l'incrocio passi.
