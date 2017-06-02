@@ -236,3 +236,6 @@ switch (STAfacendo){
 
 
 
+# Fonti:
+
+Vari post pubblicati in forum di programmazione.
