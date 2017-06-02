@@ -53,3 +53,36 @@ Per comprendere meglio il seguente ragionamento, basta osservare l'immagine sott
 ![](http://denninginstitute.com/itcore/processes/Traffic.gif)
 
 **Non** tutte le macchine possono passare **contemporaneamente** all'incrocio, proprio per questo dovrà passarne **una** alla volta e gli altri **dovranno aspettare** che la macchina che ha iniziato ad occupare l'incrocio passi.
+
+* ### Starvation:
+
+In informatica, per **starvation** (termine inglese che tradotto letteralmente significa **inedia**) si intende l'impossibilità perpetua, da parte di un processo pronto all'esecuzione, **di ottenere le risorse sia hardware sia software di cui necessita per essere eseguito.**
+
+# Uso della funzione wait()
+
+
+La funzione `wait()` fa in modo che un thread  lasci il monitor, mettendosi in attesa finché qualche un thread non richiama la funzione `notify()` o `notifiAll()` lasciando spazio libero ad un altro Thread.
+
+Un **esempio** che possiamo fare per comprendere meglio la sua funzione, può essere:
+
+**Si riceve una chiamata, si risponde e mentre si parla con l'altra interlocutore qualcun'altro prova a chiamarci.** 
+
+**Vedendo che non riesce a far partire la chiamata, la persona rispettiva aspetterà finché noi non abbiamo finito la chiamata rispettiva, mettendosi in uno stato di `wait()`**
+
+
+# Uso della funzione notify()
+
+Il comando `notify()` richiama il Thread in stato di `wait()` , **avvisandolo** che può rientrare per completare la sua azione.
+
+# Uso della funzione notifyAll()
+
+Il comando `notifyAll()` , invece a differenza del semplice  `notify()` **richiama tutti i Thread** in attesa, facendoli rimettere in coda in base al Thread che potrà avere accesso alla risorsa.
+
+
+# Variabili enum
+
+Le variabili di tipo **Enum** definiscono un tipo di dati che può assumere un insieme limitato e fissato di valori
+
+
+
+
