@@ -70,19 +70,169 @@ Un **esempio** che possiamo fare per comprendere meglio la sua funzione, può es
 **Vedendo che non riesce a far partire la chiamata, la persona rispettiva aspetterà finché noi non abbiamo finito la chiamata rispettiva, mettendosi in uno stato di `wait()`**
 
 
+**Implementazione esercizio:**
+
+<code> public synchronized void aspettaFORCHETTE() {
+
+            try {
+                wait(); //si mette in attesa che qualcuno al tavolo finisca di usare le forchette
+            } catch (InterruptedException ex) {
+                Logger.getLogger(Tavola.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            // qualcuno al tavolo ha smesso di usare le forchette e il filosofo esce dall'attesa    
+    }
+
+</code>
+
+
 # Uso della funzione notify()
 
 Il comando `notify()` richiama il Thread in stato di `wait()` , **avvisandolo** che può rientrare per completare la sua azione.
 
+**Esempio:**
+
+<code>
+public synchronized void NotifyThread()
+{
+
+    //codice da eseguire
+
+    notify();
+}
+</code>
+
+
+**P.s: Da notare che si usa l'implementazione di Synchronized**
+
 # Uso della funzione notifyAll()
 
-Il comando `notifyAll()` , invece a differenza del semplice  `notify()` **richiama tutti i Thread** in attesa, facendoli rimettere in coda in base al Thread che potrà avere accesso alla risorsa.
+Il comando `notifyAll()` , invece a differenza del semplice  `notify()` **richiama tutti i Thread** in attesa, facendoli rimettere in coda in base al Thread che potrà avere accesso alla risorsa. L'unico problema è che non si può decidere l'ordine di esecuzione dei Thread dopo il richiamo.
 
+
+Implementazione nel codice:
+
+<code>
+public synchronized void posaFORCHETTE (int Sinistra) {
+
+        int Destra = Sinistra + 1;
+        
+        if (Destra == posti) {
+            Destra = 0;
+        }
+        
+        // filosofo ripone le forchette sul tavolo
+        forchetta[Sinistra] = true; //posa la forchetta Sinistra
+        forchetta[Destra] = true; //posa la forchetta Destra
+        
+        // System.out.println("F[" + Sinistra + "]: HA FINITO DI MANGIARE");
+        // notifica a tutti i filosofi in attesa che lui ha riposto le forchette sul tavolo e quindi sono nuovamente disponibili (collaborazione)
+        notifyAll();
+        
+    }
+    
+}
+
+</code>
 
 # Variabili enum
 
-Le variabili di tipo **Enum** definiscono un tipo di dati che può assumere un insieme limitato e fissato di valori
+Le variabili di tipo **Enum** definiscono un tipo di dati che può assumere un insieme limitato e fissato di valori.
 
+In genere è preferibile definire un'enumerazione direttamente all'interno di uno spazio dei nomi in modo che tutte le classi nello spazio dei nomi possano accedervi con la stessa facilità. Tuttavia, un'enumerazione può anche essere annidata all'interno di una classe o di uno struct.
+
+
+***
+
+### Implementazione nell'esercizio:
+
+<code>
+
+public enum Azione {
+
+        PENSA                   (0),
+        vuolePRENDEREforchette  (1),
+        ASPETTAforchette        (2),
+        MANGIA                  (3),
+        seNEandatoVIA           (4);
+
+        private final int idx;      // per ogni COSTANTE c'e' una varibile "idx"
+    
+        //costruttore
+        private Azione (int idx) {
+            this.idx = idx;
+        }
+
+</code>
+
+
+Possiamo notare come ad ogni elemento è stato assegnato una numerazione specifica **"ID"**
+
+### Switch-case per il controllo di enum (filosofi a cena):
+
+<code>
+
+switch (STAfacendo){
+
+                case PENSA:
+                    
+                    // filosofo ci pensa un po' su... ma non troppo 100ms
+                    try { TimeUnit.MILLISECONDS.sleep(100); } catch (InterruptedException e) {}
+                    
+                    // adesso e' ora di mangiare!
+                    STAfacendo = Tavola.Azione.vuolePRENDEREforchette;
+                    break;
+
+                case vuolePRENDEREforchette:
+
+                    // il filosofo vuole prendere sia la forchetta alla sua sinistra che alla sua destra
+                    if (tavolo.prendiFORCHETTE(id)) {
+                    // se disponibili prende entrambi
+                        System.out.println("F[" + id + "] ha PRESO le forchette");
+                        STAfacendo = Tavola.Azione.MANGIA;
+                    } else {
+                        // se entrambe forchette non sono disponibili
+                        // non ne prende nessuna e si mette ad aspettare
+                        System.out.println("F[" + id + "] NON ha trovato almeno una delle forchette");
+                        STAfacendo = Tavola.Azione.ASPETTAforchette;
+                    }
+                    break;
+
+                case ASPETTAforchette:
+                    // si mette ad aspettare che quelli che stanno mangiando finiscano e lo avvertano
+                    tavolo.aspettaFORCHETTE();
+                    STAfacendo = Tavola.Azione.vuolePRENDEREforchette;
+                    break;
+
+                case MANGIA:
+
+                    // ci mettono piu' a mangiare che a pensare.... che strani filosofi...
+                    try { TimeUnit.MILLISECONDS.sleep(200); } catch (InterruptedException e) {}
+
+                    // ha finito di mangiare
+                    mangiato++;
+                    System.out.println("F[" + id + "] ha FINITO di MANGIARE la portata N. " + mangiato);
+                    tavolo.posaFORCHETTE(id);
+
+                    // siamo in italia... almeno 3 portate...
+                    if(mangiato == 3) { 
+                        //anche il dolce era buono... ora di andare a fare la pennichella
+                        STAfacendo = Tavola.Azione.seNEandatoVIA;
+                        System.out.println("F[" + id + "] si ALZA da TAVOLA");
+                    } // finalmente sazio!  Filosofo si alza...
+                    else { STAfacendo = Tavola.Azione.PENSA; } // non ancora sazio... rimane a tavola
+                    break;
+
+                default:
+                    System.out.println("ERROR: non mi dovrei trovare qui MAI!!");
+                    return;
+
+            }
+
+</code>
+
+
+
+***
 
 
 
